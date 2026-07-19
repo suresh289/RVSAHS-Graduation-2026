@@ -11,12 +11,12 @@
 html {
   -webkit-text-size-adjust: 100%;
   width: 100%;
-  height: 100%;
-  overflow: hidden !important;
+  min-height: 100%;
+  overflow-x: hidden !important;
+  overflow-y: auto;
 }
 body,
-html,
-.hero {
+html {
   width: 100%;
   max-width: 100vw;
   overflow-x: hidden !important;
@@ -28,8 +28,11 @@ body {
   max-width: 100vw;
   position: relative;
   width: 100%;
-  height: 100%;
-  overflow: hidden !important;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden !important;
+  overflow-y: auto;
   overscroll-behavior: none;
   margin: 0;
   padding: 0;
@@ -52,13 +55,19 @@ img, video, canvas {
 /* Hero Section */
 .hero {
   min-height: 100dvh;
-  height: 100dvh;
-  padding: 16px;
+  padding: 24px 16px;
   display: flex;
   justify-content: center;
   align-items: center;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+}
+
+@media (min-height: 760px){
+  .hero{
+    min-height:100dvh;
+    align-items:center;
+  }
 }
 .hero:before {
   content: "";
@@ -96,8 +105,9 @@ img, video, canvas {
   position: relative;
   z-index: 2;
   width: min(760px, 92vw);
-  padding: 28px 34px;
+  padding: 28px 34px 24px;
   margin: 0 auto;
+  min-height: auto;
   border-radius: 32px;
   background: rgba(255,255,255,.12);
   backdrop-filter: blur(18px);
@@ -106,15 +116,25 @@ img, video, canvas {
   text-align: center;
   color: #fff;
   animation: float 5s ease-in-out infinite;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
   overflow: visible;
   will-change: transform;
   transform: translateZ(0);
-  max-height: none;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
 }
-.card::-webkit-scrollbar {
-  display: none;
+@media (max-width: 768px){
+  .hero{
+    height:auto;
+    min-height:100dvh;
+    align-items:flex-start;
+  }
+  .card{
+    overflow:visible;
+    height:auto;
+    max-height:none;
+  }
 }
 .card::before {
   content: "";
@@ -161,6 +181,84 @@ img, video, canvas {
   letter-spacing: .08em;
   color: #fff;
   box-shadow: 0 0 20px rgba(255,255,255,.15);
+}
+
+/* Registration Progress */
+.progress-section{
+  margin:22px 0;
+  text-align:center;
+}
+.progress-title{
+  color:#e2e8f0;
+  font-size:15px;
+  margin-bottom:10px;
+  font-weight:600;
+}
+.progress-track{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin-top:14px;
+  padding-bottom: 26px;
+}
+.progress-date{
+  width:56px;
+  flex-shrink:0;
+  color:#cbd5e1;
+  font-size:13px;
+  font-weight:600;
+}
+.progress-date:first-child{
+  text-align:right;
+}
+
+.progress-date:last-child{
+  text-align:left;
+}
+.progress-line{
+  position:relative;
+  flex:1;
+  height:4px;
+  border-radius:999px;
+  background:rgba(255,255,255,.15);
+  overflow:visible;
+}
+.progress-fill{
+  position:absolute;
+  left:0;
+  top:0;
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#38bdf8,#facc15,#fb923c);
+}
+.progress-dot{
+  position:absolute;
+  top:50%;
+  left:0%;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:#fff;
+  border:3px solid #facc15;
+  transform:translate(-50%,-50%);
+  box-shadow:0 0 20px rgba(250,204,21,.8);
+}
+.today-label{
+  position:absolute;
+  top:18px;
+  left:0;
+  transform:translateX(-50%);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  color:#facc15;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.1;
+  white-space:nowrap;
+  transition:left .5s ease;
 }
 
 /* Event Info Bar */
@@ -466,7 +564,7 @@ p {
     padding: 16px 10px;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
   }
   .card {
     width: 95vw;
@@ -535,10 +633,23 @@ p {
 <p>A celebration of achievement, perseverance, and the beginning of your next chapter.</p>
 <div class="tagline">Every graduate has a story worth celebrating. Join your classmates, faculty, and family for a memorable ceremony that honors your hard work and marks the start of a new journey.</div>
 
-<div class="event-info">📅 20 August 2026 &nbsp; • &nbsp; 🕓 4:00 PM &nbsp; • &nbsp; 🎓 Graduation Ceremony</div>
+<div class="event-info">📅 20 August 2026 &nbsp; • &nbsp; 🕓 4:00 PM – 10:00 PM &nbsp; • &nbsp; 🎓 Graduation Ceremony</div>
 <div class="premium-badge">✨ Official University Graduation Portal</div>
+<div class="progress-section">
+  <div class="progress-title">📅 Registration Period</div>
+  <div class="progress-track">
+    <span class="progress-date">21 Jul</span>
+    <div class="progress-line">
+      <div id="progressFill" class="progress-fill"></div>
+      <div id="progressDot" class="progress-dot"></div>
+    </div>
+    <span class="progress-date">15 Aug</span>
+    <div id="todayLabel" class="today-label">
+    </div>
+  </div>
+</div>
 
-<div id="status">✨ Registration Opens In</div>
+<div id="status">🎓 Event Starts In</div>
 <div class="countdown" id="timer">
 Loading Countdown...
 </div>
@@ -547,12 +658,27 @@ Loading Countdown...
 Please complete your registration before the closing date to ensure your participation in this memorable occasion.
 </div>
 
+<div class="info-section">
+  <div class="info-card">
+    <h3>📍 Event Venue</h3>
+    <p><strong>RVS Senthil Andavar Wedding Hall</strong><br>
+    Nagapattinam - Coimbatore - Gundlupet Hwy,<br>
+    Sulur, Kannampalayam,<br>
+    Tamil Nadu 641402</p>
+    <a class="info-btn" href="https://www.google.com/maps/search/?api=1&query=RVS+Senthil+Andavar+Wedding+Hall,+Sulur,+Kannampalayam,+Tamil+Nadu+641402" target="_blank">📍 View on Google Maps</a>
+  </div>
+
+  <div class="info-card">
+    <h3>📅 Add to Calendar</h3>
+    <p>Save the Graduation Ceremony to your preferred calendar.</p>
+    <a class="info-btn" href="#" id="calendarBtn">📅 Add to Calendar</a>
+  </div>
+</div>
+
 <a id="registerBtn" class="btn register-btn" href="#" target="_self">
     Begin Registration
 </a>
-
 </div>
-
 </div>
 
 <script>
@@ -562,11 +688,26 @@ function updateCountdown(){
 const now=new Date().getTime();
 const diff=target-now;
 
+const start = new Date("July 21, 2026 00:00:00").getTime();
+const registrationEnd = new Date("August 15, 2026 23:59:59").getTime();
+const progress = Math.max(0, Math.min(100, ((now - start) / (registrationEnd - start)) * 100));
+const fill = document.getElementById("progressFill");
+const dot = document.getElementById("progressDot");
+if(fill && dot){
+  fill.style.width = progress + "%";
+  dot.style.left = progress + "%";
+  const today = document.getElementById("todayLabel");
+  if(today){
+    today.style.left = progress + "%";
+  }
+}
+
 if(diff<0){
-document.getElementById("status").innerHTML="🎉 Registration is Now Open";
-document.getElementById("timer").innerHTML="We look forward to celebrating this special day with you.";
-btn.classList.remove("disabled");
-return;
+    document.getElementById("status").innerHTML = "🎉 Event Has Started";
+    document.getElementById("timer").innerHTML =
+        "We look forward to celebrating this special day with you.";
+    btn.classList.remove("disabled");
+    return;
 }
 
 const d=Math.floor(diff/(1000*60*60*24));
@@ -879,7 +1020,11 @@ animateGlow();
 
 .register-btn{
 position:relative;
-display:inline-block;
+display:block;
+margin:24px auto 0;
+flex-shrink:0;
+width: 100%;
+max-width: 420px;
 padding:18px 55px;
 font-size:22px;
 font-weight:bold;
@@ -899,6 +1044,18 @@ letter-spacing:.5px;
 text-transform:uppercase;
 min-height:56px;
 -webkit-tap-highlight-color:transparent;
+text-align:center;
+}
+
+.card{
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:0;
+}
+
+.card > *:last-child{
+  margin-bottom:0 !important;
 }
 
 .register-btn:hover{
@@ -935,12 +1092,47 @@ animation:ripple .8s linear;
 @keyframes ripple{
 
 to{
-
 transform:scale(5);
 opacity:0;
+}
 
 }
 
+.info-section{
+  margin-top:24px;
+  display:grid;
+  gap:18px;
+}
+.info-card{
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:18px;
+  padding:18px;
+  backdrop-filter:blur(12px);
+}
+.info-card h3{
+  margin-bottom:10px;
+  font-size:18px;
+}
+.info-card p{
+  margin:0 0 14px;
+  font-size:15px;
+  line-height:1.6;
+  color:#dbeafe;
+}
+.info-btn{
+  display:inline-block;
+  padding:12px 22px;
+  border-radius:999px;
+  background:linear-gradient(45deg,#2563eb,#38bdf8);
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  transition:.3s;
+}
+.info-btn:hover{
+  transform:translateY(-2px);
+  box-shadow:0 10px 25px rgba(56,189,248,.35);
 }
 
 </style>
@@ -1100,16 +1292,29 @@ setTimeout(function(){
 });
 
 </script>
+<script>
+const calendarBtn=document.getElementById('calendarBtn');
+if(calendarBtn){
+  calendarBtn.addEventListener('click',e=>{
+    e.preventDefault();
+    const title='Graduation Ceremony 2026';
+    const details='Graduation Ceremony 2026';
+    const location='RVS Senthil Andavar Wedding Hall, Sulur, Kannampalayam, Tamil Nadu 641402';
+    const start='20260820T160000';
+    const end='20260820T220000';
+    const url=`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(title)}&dates=${start}/${end}&details=${encodeURIComponent(details)}&location=${encodeURIComponent(location)}`;
+    window.open(url,'_blank');
+  });
+}
+</script>
 </script>
 <script>
 window.addEventListener('load', () => {
-  document.body.style.margin = '0';
-  document.body.style.padding = '0';
-  document.documentElement.style.margin = '0';
-  document.documentElement.style.padding = '0';
-  document.body.style.overflowX = 'hidden';
-  document.body.style.overflowY = 'hidden';
   document.documentElement.style.overflowX = 'hidden';
-  window.scrollTo(0, 0);
+  document.documentElement.style.overflowY = 'auto';
+  document.body.style.overflowX = 'hidden';
+  document.body.style.overflowY = 'auto';
+  document.documentElement.style.height = '100%';
+  document.body.style.minHeight = '100dvh';
 });
 </script>
